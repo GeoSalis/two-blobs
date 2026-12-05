@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+<title>TWO BLOBS FUCKING // ALL 12 AT ONCE (LOCAL)</title>
+<style>
+  :root { --pink: #ff1fa9; --lime: #b6ff00; --cyan: #00e5ff; --yellow: #ffe600; --orange: #ff6a00; --purple: #8a2be2; --blue: #1a1aff; --red: #ff2a2a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: var(--blue); font-family: "Courier New", monospace; font-weight: 700;
+    background: repeating-linear-gradient(135deg, var(--pink) 0 40px, var(--yellow) 40px 80px, var(--cyan) 80px 120px, var(--lime) 120px 160px); background-attachment: fixed; }
+  header { position: relative; --fs: min(calc((100vw - 40px) / 6.3), 36vh); padding: 14px 16px 10px; overflow: hidden; display: flex; flex-wrap: wrap; gap: 0; align-items: center; justify-content: space-between; background: var(--yellow); border-bottom: 6px solid var(--lime); }
+  .title { width: 100%; margin-top: 0; position: relative; z-index: 1; }
+  h1 { margin: 0; font-family: "Archivo Black", "Helvetica Neue", "Arial Black", Arial, sans-serif; font-weight: 900; font-size: var(--fs); line-height: .74; letter-spacing: -.075em; text-transform: uppercase; color: #000; padding: .08em 0 .1em; }
+  .ln { display: block; white-space: nowrap; transform-origin: 0 50%; }
+  .w { display: inline-block; cursor: default; color: var(--tc, #000); text-shadow: .045em .045em 0 var(--ts, #ff1fa9); }
+  .sub { display: inline-block; font-size: .24em; letter-spacing: -.02em; margin-left: .7em; vertical-align: .85em; line-height: 1; color: var(--sc, #1a1aff); transform: rotate(-3deg); animation: drift3 4.5s ease-in-out infinite; cursor: default; white-space: nowrap; }
+  .l1 { margin-left: .02em; --r: -1.1deg; animation: drift1 5.5s ease-in-out infinite; }
+  .l2 { margin-left: .12em; --r: .7deg; animation: drift2 6.5s ease-in-out infinite; }
+  @keyframes drift1 { 0%, 100% { transform: translate(0, 0) rotate(var(--r)); } 50% { transform: translate(.012em, -.01em) rotate(calc(var(--r) + .5deg)); } }
+  @keyframes drift2 { 0%, 100% { transform: translate(0, 0) rotate(var(--r)); } 50% { transform: translate(-.015em, .01em) rotate(calc(var(--r) - .5deg)); } }
+  @keyframes drift3 { 0%, 100% { transform: translate(0, 0) rotate(-3deg); } 50% { transform: translate(.04em, -.03em) rotate(-1.8deg); } }
+  @media (prefers-reduced-motion: reduce) { .l1, .l2, .sub { animation: none !important; } } .l3 { margin-left: 0; transform: rotate(-.6deg); }
+  .ver > span { font-size: .72em; }
+  .ver { display: inline-flex; align-items: center; justify-content: center; width: 2.1em; height: 2.1em; margin-left: .2em; position: relative; z-index: -1; top: -.8em; vertical-align: middle; border-radius: 50%; background: #000; color: #fff; font-size: .18em; letter-spacing: -.04em; text-transform: none; line-height: 1; transform: rotate(6deg); box-shadow: .12em .12em 0 var(--cs, #00e5ff); }
+  header { transition: background .08s; }
+  .bar { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; width: 100%; }
+  .bar { margin-left: 2rem; max-width: calc(100% - 2rem); --bf: min(.7rem, calc((100vw - 150px) / 56)); }
+  .btns { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+  button, label.btn { font: inherit; font-size: var(--bf); line-height: 1; padding: .4em .7em; white-space: nowrap; border: 2px solid var(--blue); background: var(--lime); color: var(--pink); cursor: pointer; text-transform: uppercase; letter-spacing: .03em; }
+  button:hover, label.btn:hover { background: var(--orange); color: var(--blue); }
+  button.big { background: var(--pink); color: var(--yellow); font-size: var(--bf); border-color: var(--yellow); }
+  button.big:hover { background: var(--yellow); color: var(--pink); border-color: var(--pink); }
+  input[type=file] { display: none; }
+  button.on { background: var(--red); color: var(--yellow); }
+  .xwrap { position: relative; display: inline-block; }
+  #xbar { display: none; position: absolute; left: 0; right: 0; top: calc(100% + 3px); height: 6px; background: #000; border: 1px solid #000; }
+  #xbar i { display: block; height: 100%; width: 0; background: var(--lime); transition: width .15s linear; }
+  button.recing { background: #f00; color: #fff; border-color: #000; animation: recblink 1s steps(2) infinite; }
+  @keyframes recblink { 50% { opacity: .55; } }
+  .btns3 { margin-top: 2px; }
+  .mlab { font-size: var(--bf); letter-spacing: .03em; color: #000; align-self: center; margin-right: 2px; cursor: default; }
+  button.mode { min-width: 2em; text-align: center; }
+  .btns2 { margin-top: 2px; }
+  .pre { min-width: 2.2em; text-align: center; }
+  .pre.empty { opacity: .45; }
+  #tip { display: none; position: absolute; z-index: 3; background: #000; color: #fff; padding: .45em .8em .55em; pointer-events: none; font-family: "Archivo Black", "Helvetica Neue", Arial, sans-serif; text-transform: uppercase; }
+  #tip::after { content: ""; position: absolute; top: 100%; left: var(--ax, 20px); margin-left: -12px; border: 12px solid transparent; border-top-color: #000; border-bottom: 0; }
+  #tip b { display: block; font-size: clamp(1.1rem, 2.6vw, 2rem); line-height: 1; letter-spacing: -.03em; color: var(--yellow); margin-bottom: .25em; font-weight: 900; }
+  #tip span { display: block; font-size: clamp(.7rem, 1.2vw, .95rem); line-height: 1.25; letter-spacing: 0; }
+  #status { color: var(--sc, #1a1aff); font-size: .9rem; margin: .2rem 0 0 0; max-width: 60ch; cursor: default; }
+  #seekbar { display: flex; gap: 12px; align-items: center; padding: 8px 16px; background: var(--cyan); border-bottom: 6px solid var(--pink); color: #000; position: sticky; top: 0; z-index: 5; }
+  #seek { flex: 1; accent-color: var(--blue); height: 28px; }
+  #time { min-width: 11ch; text-align: right; }
+  main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 12px; }
+  @media (max-width: 1100px) { main { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px) { main { grid-template-columns: repeat(2, 1fr); } }
+  .cell { border: 6px solid; position: relative; }
+  .cell .tag { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 8px; font-size: .8rem; }
+  .cell .tag button { padding: 2px 8px; font-size: .68rem; border-width: 2px; min-width: 6.5em; }
+  .cell .tag input[type=range] { flex: 1; min-width: 0; accent-color: var(--blue); }
+  .cell.audio .tag button { background: var(--red); color: var(--yellow); }
+  .cell video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--purple); object-fit: cover; cursor: pointer; }
+  .cell.audio { outline: 6px dashed var(--red); outline-offset: 2px; }
+  .cell:nth-child(6n+1) { border-color: var(--pink);   } .cell:nth-child(6n+1) .tag { background: var(--pink);   color: var(--yellow); }
+  .cell:nth-child(6n+2) { border-color: var(--orange); } .cell:nth-child(6n+2) .tag { background: var(--orange); color: var(--blue); }
+  .cell:nth-child(6n+3) { border-color: var(--cyan);   } .cell:nth-child(6n+3) .tag { background: var(--cyan);   color: var(--pink); }
+  .cell:nth-child(6n+4) { border-color: var(--lime);   } .cell:nth-child(6n+4) .tag { background: var(--lime);   color: var(--purple); }
+  .cell:nth-child(6n+5) { border-color: var(--yellow); } .cell:nth-child(6n+5) .tag { background: var(--yellow); color: var(--red); }
+  .cell:nth-child(6n)   { border-color: var(--purple); } .cell:nth-child(6n)   .tag { background: var(--purple); color: var(--lime); }
+  footer { padding: 10px 16px 24px; color: var(--purple); font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <div id="tip"></div><div class="title"><h1>
+      <span class="ln l1"><span class="w w1">TWO</span> <span class="w w2">BLOBS</span></span>
+      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v13</span></span></span>
+    </h1></div>
+  <div class="bar"><div class="btns">
+    <button class="big" id="play">PLAY ALL</button>
+    <button id="restart">RESTART ALL</button>
+    <button id="rand">RANDOM</button>
+    <button id="slide">RANDOM SLIDE: OFF</button>
+    <span class="xwrap"><button id="export">EXPORT MIX (WAV)</button><span id="xbar"><i></i></span></span>
+    <label class="btn" for="pick">PICK FILES</label>
+    <input id="pick" type="file" accept="video/*" multiple></div>
+    <div class="btns btns2">
+      <button id="rec" data-tip="REC|Press REC to start recording your volume and mute moves. Then play and move things. Press STOP REC when you are done (it also stops by itself at the end of the song). EXPORT only saves what you recorded between REC and STOP REC. Record in one straight pass: jumping around the SONG bar while recording is NOT captured properly yet.">&#9679; REC</button>
+      <button id="muteall" data-tip="MUTE ALL|Silences all 12 tiles at once. The button then says UNMUTE ALL; click it to turn every tile back on. Recorded for EXPORT like any other move.">MUTE ALL</button>
+      <button class="pre" data-p="0" data-tip="PRESET 1|Click to bring back the 12 volume levels and mutes you stored here. Grey = empty.">1</button>
+      <button class="pre" data-p="1" data-tip="PRESET 2|Click to bring back the 12 volume levels and mutes you stored here. Grey = empty.">2</button>
+      <button class="pre" data-p="2" data-tip="PRESET 3|Click to bring back the 12 volume levels and mutes you stored here. Grey = empty.">3</button>
+      <button class="pre" data-p="3" data-tip="PRESET 4|Click to bring back the 12 volume levels and mutes you stored here. Grey = empty.">4</button>
+      <button id="store" data-tip="STORE|Click STORE (it turns red), then click a number to save the current mix of all 12 levels into that slot. Click STORE again to cancel.">STORE</button>
+      <button id="savef" data-tip="SAVE FILE|Downloads all 4 presets as a file called two-blobs-presets.json, so you can keep it or move it to another computer.">SAVE FILE</button>
+      <button id="loadf" data-tip="LOAD FILE|Pick a two-blobs-presets.json you saved earlier and put its 4 presets back in the slots.">LOAD FILE</button>
+      <input id="loadin" type="file" accept=".json,application/json" style="display:none">
+      <button id="pickdir" data-tip="PICK FOLDER|Choose a whole folder of videos. It loads the first 12 videos in it, in name order (so fuzzybutt_001 to fuzzybutt_012 load in order). This is the easy way to use a different set of files, no matter what they are called.">PICK FOLDER</button>
+      <input id="dirin" type="file" webkitdirectory multiple style="display:none">
+      <button id="tips" class="on" data-tip="TIPS ON / OFF|Turns these big explanation blocks on or off. Red = on.">TIPS: ON</button>
+    </div>
+
+    <div class="btns btns3"><span class="mlab" data-tip="SLIDE MODES|Ten different ways RANDOM SLIDE can move the sliders. Click a number, or press the number key 0 to 9. Clicking a number starts sliding right away in that mode. RANDOM SLIDE: ON/OFF stops and starts it.">SLIDE MODE</span><button class="mode" data-tip="MODE 0|">0</button><button class="mode" data-tip="MODE 1|">1</button><button class="mode" data-tip="MODE 2|">2</button><button class="mode" data-tip="MODE 3|">3</button><button class="mode" data-tip="MODE 4|">4</button><button class="mode" data-tip="MODE 5|">5</button><button class="mode" data-tip="MODE 6|">6</button><button class="mode" data-tip="MODE 7|">7</button><button class="mode" data-tip="MODE 8|">8</button><button class="mode" data-tip="MODE 9|">9</button></div>
+    <div id="status">LOOKING FOR VIDEOS NEXT TO THIS PAGE...</div>
+  </div>
+</header>
+<div id="seekbar" data-tip="SONG BAR|Drag to jump all 12 videos to the same spot together. Heads up: while REC is on, jumps are not recorded properly yet, so for a clean export play straight through."><span>SONG</span><input id="seek" type="range" min="0" max="1000" value="0" step="1"><span id="time">0:00 / 0:00</span></div>
+<main id="grid"></main>
+<footer>
+  The 12 files are found automatically when they sit next to this page named Flaming_Lips_Two_Blobs_Fucking_001.mp4 to _012.mp4 (1.mp4 to 12.mp4 and part1.mp4 also work).
+  Different files? Click PICK FILES (or drop them on the page) and select all 12; they go in name order.
+  All 12 start with sound on. Every tile has its own MUTED / SOUND ON button and volume slider, so any mix can play at once. The SONG bar jumps all 12 together. RANDOM shuffles the volumes once; RANDOM SLIDE keeps them wandering. EXPORT MIX saves the sound exactly as you played it (every slider move between REC and STOP REC is remembered) as a WAV file.
+</footer>
+
+<script>
+  const N = 12;
+  const grid = document.getElementById("grid"), status = document.getElementById("status");
+  const cells = [], vids = [];
+  let timer = null, userPaused = false;
+
+  for (let i = 0; i < N; i++) {
+    const c = document.createElement("div");
+    c.className = "cell";
+    c.innerHTML = `<div class="tag"><span>PART ${i + 1}</span><input type="range" min="0" max="100" value="100" aria-label="volume"><button class="mute" data-i="${i}">SOUND ON</button></div><video playsinline preload="auto" muted></video>`;
+    grid.appendChild(c);
+    cells.push(c); vids.push(c.querySelector("video"));
+  }
+
+  // each tile has its own mute button and volume slider; any mix of sounds can play together
+  // every change is logged against song time so the mix can be exported exactly as it was played
+  const active = () => vids.filter((v) => v.getAttribute("src") && v.readyState > 0);
+  const clock = () => active()[0];
+  const gainLog = vids.map(() => []);
+  const gain = (i) => (vids[i].muted ? 0 : vids[i].volume);
+  function logGain(i) {
+    const c = clock(), t = c ? c.currentTime : 0, g = gain(i), L = gainLog[i];
+    if (L.length && Math.abs(L[L.length - 1][1] - g) < 0.005) return;
+    L.push([t, g]);
+  }
+  const rec = { on: false, t0: 0, t1: null };
+  const recBtn = document.getElementById("rec");
+  function stopRec(auto) {
+    if (!rec.on) return;
+    const c = clock(); rec.t1 = c ? c.currentTime : rec.t0; rec.on = false;
+    recBtn.classList.remove("recing"); recBtn.innerHTML = "&#9679; REC";
+    status.textContent = rec.t1 - rec.t0 < 0.5 ? "RECORDING TOO SHORT. PRESS REC AGAIN" : (auto ? "SONG ENDED, RECORDING STOPPED. " : "RECORDING STOPPED. ") + "HIT EXPORT MIX TO SAVE IT";
+    if (rec.t1 - rec.t0 < 0.5) rec.t1 = null;
+  }
+  recBtn.onclick = () => {
+    if (rec.on) { stopRec(false); return; }
+    const c = clock(); rec.t0 = c ? c.currentTime : 0; rec.t1 = null; rec.on = true; resetLog();
+    recBtn.classList.add("recing");
+    status.textContent = c && !c.paused ? "RECORDING NOW. MOVE THINGS. PRESS STOP REC WHEN DONE" : "RECORDING ARMED. PRESS PLAY ALL, THEN MOVE THINGS. PRESS STOP REC WHEN DONE";
+  };
+  setInterval(() => {
+    if (!rec.on) return;
+    const c = clock(); if (!c) return;
+    recBtn.innerHTML = "&#9632; STOP REC " + fmt(Math.max(0, c.currentTime - rec.t0));
+    const d = dur(); if (c.ended || (d && c.currentTime >= d - 0.05)) stopRec(true);
+  }, 250);
+  function resetLog() { vids.forEach((_, i) => { gainLog[i] = [[0, gain(i)]]; }); }
+  function setMute(i, muted) {
+    vids[i].muted = muted;
+    cells[i].classList.toggle("audio", !muted);
+    cells[i].querySelector(".mute").textContent = muted ? "MUTED" : "SOUND ON";
+    logGain(i);
+  }
+  function setVol(i, vol) {
+    vol = Math.min(1, Math.max(0, vol));
+    vids[i].volume = vol;
+    cells[i].querySelector("input[type=range]").value = Math.round(vol * 100);
+    if (vids[i].muted) setMute(i, false); else logGain(i);
+  }
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".mute"); if (b) { const i = +b.dataset.i; setMute(i, !vids[i].muted); return; }
+    const v = e.target.closest("video"); if (v) { const i = vids.indexOf(v); setMute(i, !vids[i].muted); }
+  });
+  grid.addEventListener("input", (e) => {
+    if (e.target.type !== "range") return;
+    setVol(cells.indexOf(e.target.closest(".cell")), e.target.value / 100);
+  });
+  vids.forEach((_, i) => setMute(i, false));
+  resetLog();
+
+  // RANDOM: one-off random volumes (a few tiles go silent)
+  document.getElementById("rand").onclick = () => {
+    vids.forEach((_, i) => { if (Math.random() < 0.2) setMute(i, true); else { setMute(i, false); setVol(i, 0.1 + Math.random() * 0.9); } });
+  };
+  // RANDOM SLIDE: 10 modes (0-9) that move all the sliders by themselves until switched off
+  const MODES = [
+    ["DRIFT", "Slow random wandering. The original."],
+    ["FAST", "Quick random jumps in volume, each tile on its own beat."],
+    ["TIDE", "Very slow waves, each tile on its own long cycle of 15 to 40 seconds."],
+    ["TREMOLO", "Every tile flutters loud and quiet several times a second."],
+    ["SPOTLIGHT", "One tile at a time leaps to full while the rest drop away. It hops around."],
+    ["ROULETTE", "Only 1 to 3 random tiles are audible, with hard cuts every second or so."],
+    ["WAVE", "A swell of volume travels across the 12 tiles, over and over."],
+    ["GATE", "Every tile snaps fully on and off at random, like a stutter."],
+    ["BREATHE", "All tiles swell in and out together, slowly, with a wobble."],
+    ["CHAOS", "Every tile keeps switching between jumping, fluttering, gating and silence on its own."]
+  ];
+  let sliding = false, slideTimer = null, mode = 0, S = null, T0 = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a), rs = (n) => Math.floor(Math.random() * n);
+  function mkState() {
+    const S = { cur: [], tg: [], nx: [], on: [], per: [], ph: [], f: [], base: [], pm: [], pn: [], spot: 0, spotNext: 0, solo: [], soloNext: 0 };
+    vids.forEach((v, i) => { S.cur[i] = gain(i) || 0.5; S.tg[i] = null; S.nx[i] = 0; S.on[i] = true; S.per[i] = rnd(15, 40); S.ph[i] = rnd(0, 6.28); S.f[i] = rnd(2, 7); S.base[i] = rnd(0.6, 1); S.pm[i] = "jump"; S.pn[i] = 0; });
+    return S;
+  }
+  function initSlide() { T0 = performance.now() / 1000; S = mkState(); }
+  function slideTick() { slideStep(S, mode, performance.now() / 1000 - T0, setVol); }
+  function slideStep(S, mode, t, write) {
+    const TAU = 6.2832;
+    if (mode === 4 && t > S.spotNext) { S.spot = rs(N); S.spotNext = t + rnd(0.15, 0.4); }
+    if (mode === 5 && t > S.soloNext) { S.solo = []; for (let k = 1 + rs(3); k > 0; k--) S.solo.push(rs(N)); S.soloNext = t + rnd(0.8, 2.2); }
+    vids.forEach((v, i) => {
+      if (!v.getAttribute("src")) return;
+      let out = null;
+      const ease = (target, k) => { S.cur[i] += (target - S.cur[i]) * k; return S.cur[i]; };
+      const m = mode === 9 ? S.pm[i] : null;
+      if (mode === 9 && t > S.pn[i]) { S.pm[i] = ["jump", "trem", "gate", "zero", "full", "jump", "trem"][rs(7)]; S.pn[i] = t + rnd(1.5, 5); S.f[i] = rnd(4, 12); S.on[i] = true; S.nx[i] = 0; }
+      if (mode === 0) { if (S.tg[i] == null || Math.abs(S.tg[i] - S.cur[i]) < 0.03) S.tg[i] = Math.random() < 0.25 ? 0 : Math.random(); out = ease(S.tg[i], 0.015); }
+      else if (mode === 1) { if (t > S.nx[i]) { S.tg[i] = Math.random() < 0.3 ? 0 : Math.random(); S.nx[i] = t + rnd(0.2, 0.7); } out = ease(S.tg[i], 0.25); }
+      else if (mode === 2) out = 0.5 + 0.5 * Math.sin(TAU * t / S.per[i] + S.ph[i]);
+      else if (mode === 3) { if (t > S.nx[i]) { S.base[i] = rnd(0.6, 1); S.nx[i] = t + rnd(3, 6); } out = S.base[i] * (0.5 + 0.5 * Math.sin(TAU * S.f[i] * t + S.ph[i])); }
+      else if (mode === 4) { const tg = i === S.spot ? 1 : 0; out = ease(tg, tg ? 0.6 : 0.12); }
+      else if (mode === 5) out = S.solo.indexOf(i) >= 0 ? 1 : 0;
+      else if (mode === 6) out = Math.pow(0.5 + 0.5 * Math.sin(TAU * (t / 6 - i / N)), 2);
+      else if (mode === 7) { if (t > S.nx[i]) { S.on[i] = Math.random() < 0.55; S.nx[i] = t + rnd(0.06, 0.5); } out = S.on[i] ? 1 : 0; }
+      else if (mode === 8) out = (0.5 + 0.5 * Math.sin(TAU * t / 8)) * (0.6 + 0.4 * Math.sin(TAU * t / (3 + i * 0.7) + i));
+      else if (mode === 9) {
+        if (m === "jump") { if (t > S.nx[i]) { S.tg[i] = Math.random(); S.nx[i] = t + rnd(0.1, 0.3); } out = S.tg[i] == null ? 0.5 : S.tg[i]; }
+        else if (m === "trem") out = 0.5 + 0.5 * Math.sin(TAU * S.f[i] * t + S.ph[i]);
+        else if (m === "gate") { if (t > S.nx[i]) { S.on[i] = Math.random() < 0.5; S.nx[i] = t + rnd(0.05, 0.35); } out = S.on[i] ? 1 : 0; }
+        else out = m === "zero" ? 0 : 1;
+      }
+      S.cur[i] = out; write(i, out);
+    });
+  }
+  const slideBtn = document.getElementById("slide");
+  function slideLabel() { slideBtn.textContent = "RANDOM SLIDE: " + (sliding ? "ON " + mode : "OFF"); slideBtn.classList.toggle("on", sliding); }
+  function startSlide() { initSlide(); sliding = true; clearInterval(slideTimer); slideTimer = setInterval(slideTick, 25); slideLabel(); }
+  function stopSlide() { sliding = false; clearInterval(slideTimer); slideLabel(); }
+  slideBtn.onclick = () => (sliding ? stopSlide() : startSlide());
+  const modeBtns = [].slice.call(document.querySelectorAll(".mode"));
+  function pickMode(n) { mode = n; modeBtns.forEach((b, k) => b.classList.toggle("on", k === n)); startSlide(); }
+  modeBtns.forEach((b, k) => { b.onclick = () => pickMode(k); });
+  modeBtns[0].classList.add("on");
+  addEventListener("keydown", (e) => { if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test((e.target.tagName || ""))) return; if (/^[0-9]$/.test(e.key)) pickMode(+e.key); });
+
+  const loaded = () => vids.filter((v) => v.src).length;
+  function setStatus() {
+    const n = loaded();
+    status.textContent = n === 0 ? "NO VIDEOS FOUND. OPEN THIS PAGE WITH THE \"Open Two Blobs\" LAUNCHER, OR CLICK PICK FILES AND SELECT ALL 12" : n < N ? `FOUND ${n} OF ${N}. PICK FILES TO ADD THE REST` : "ALL 12 LOADED. HIT PLAY ALL";
+  }
+
+  // Look next to this page for the usual names
+  const exts = ["mp4", "mov", "m4v", "webm"];
+  const pad = (n, w) => String(n).padStart(w, "0");
+  const patterns = [(n) => "Flaming_Lips_Two_Blobs_Fucking_" + pad(n, 3), (n) => n, (n) => pad(n, 2), (n) => "part" + n, (n) => "part-" + n, (n) => "part_" + n, (n) => "part " + n, (n) => "Part " + n, (n) => "part" + pad(n, 2)];
+  function probe(i) {
+    const cands = [];
+    patterns.forEach((p) => exts.forEach((e) => cands.push(encodeURIComponent(p(i + 1)) + "." + e)));
+    let k = 0;
+    const v = vids[i];
+    const tryNext = () => {
+      if (k >= cands.length) { v.onerror = null; v.removeAttribute("src"); return; }
+      v.onerror = tryNext;
+      v.src = cands[k++];
+      v.load();
+    };
+    v.addEventListener("loadedmetadata", () => { v.onerror = null; setStatus(); }, { once: true });
+    tryNext();
+  }
+  vids.forEach((_, i) => probe(i));
+  setTimeout(setStatus, 2000);
+
+  const fileOf = [];
+  // Manual picking / dropping: sort by natural name
+  function useFiles(files) {
+    const list = [...files].filter((f) => f.type.startsWith("video/") || /\.(mp4|mov|m4v|webm)$/i.test(f.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    if (!list.length) { status.textContent = "NO VIDEO FILES IN THAT SELECTION"; return; }
+    // exactly one file with a number at the end of its name (like fuzzybutt_001.mp4)? fetch its numbered neighbours too
+    const m = list.length === 1 && list[0].name.match(/^(.*?)(\d+)(\.[A-Za-z0-9]+)$/);
+    if (m) {
+      const [, prefix, num, ext] = m, w = num.length, mine = parseInt(num, 10) - 1;
+      vids.forEach((v, i) => {
+        v.onerror = null;
+        if (i === mine) { fileOf[i] = list[0]; v.src = URL.createObjectURL(list[0]); }
+        else { fileOf[i] = null; v.src = encodeURIComponent(prefix + String(i + 1).padStart(w, "0") + ext); }
+        v.load();
+      });
+      status.textContent = "LOOKING FOR " + prefix + "..." + ext + " NEXT TO THIS PAGE...";
+      setTimeout(() => { const n = loaded(); status.textContent = n >= N ? "ALL 12 LOADED. HIT PLAY ALL" : `FOUND ${n} OF ${N}. THE BROWSER CANNOT SEE FILES NEXT TO A PICKED FILE FROM HERE: USE PICK FOLDER, OR SELECT ALL 12 AT ONCE`; }, 2500);
+      return;
+    }
+    list.slice(0, N).forEach((f, i) => { fileOf[i] = f; vids[i].onerror = null; vids[i].src = URL.createObjectURL(f); vids[i].load(); });
+    status.textContent = `LOADED ${Math.min(list.length, N)} FILES` + (list.length > N ? ` (IGNORED ${list.length - N} EXTRA)` : "") + ". HIT PLAY ALL";
+  }
+  document.getElementById("pickdir").onclick = () => document.getElementById("dirin").click();
+  document.getElementById("dirin").onchange = (e) => {
+    const had = e.target.files.length; useFiles(e.target.files); e.target.value = "";
+    if (pendingExport && had) { pendingExport = false; setTimeout(() => document.getElementById("export").click(), 1800); } else pendingExport = false;
+  };
+  document.getElementById("pick").onchange = (e) => useFiles(e.target.files);
+  addEventListener("dragover", (e) => e.preventDefault());
+  addEventListener("drop", (e) => { e.preventDefault(); useFiles(e.dataTransfer.files); });
+
+  // Sync: the first loaded part is the clock; everyone else is nudged to match it
+
+  let starting = false;
+  function playAll(fromStart) {
+    const a = active();
+    if (!a.length) { setStatus(); return; }
+    const c = a[0], resume = !fromStart && c.currentTime > 0.3 && !c.ended;
+    userPaused = false;
+    if (!resume && rec.on) { resetLog(); rec.t0 = 0; }
+    status.textContent = resume ? "RESUMING..." : "BUFFERING...";
+    const at = resume ? c.currentTime : 0;
+    a.forEach((v) => { v.pause(); v.currentTime = at; });
+    const t0 = Date.now();
+    starting = true;
+    const wait = setInterval(() => {
+      if (userPaused) { clearInterval(wait); starting = false; return; }
+      if (a.every((v) => v.readyState >= 3) || Date.now() - t0 > 10000) {
+        clearInterval(wait); starting = false;
+        a.forEach((v) => v.play().catch(() => {}));
+        status.textContent = "PLAYING";
+        clearInterval(timer);
+        timer = setInterval(resync, 400);
+      }
+    }, 100);
+  }
+  function resync() {
+    const c = clock(); if (!c || userPaused) return;
+    const a = active();
+    a.forEach((v) => { if (v !== c && Math.abs(v.currentTime - c.currentTime) > 0.08) v.currentTime = c.currentTime; });
+    // if any part is still buffering, hold everyone so they stay together
+    const stalled = a.some((v) => v.readyState < 3 && !v.ended);
+    a.forEach((v) => { if (stalled) v.pause(); else if (v.paused && !c.ended) v.play().catch(() => {}); });
+  }
+  function pauseAll() { userPaused = true; starting = false; clearInterval(timer); vids.forEach((v) => v.pause()); status.textContent = "PAUSED"; }
+
+  // overall progress bar: drag to jump every part to the same spot
+  const seek = document.getElementById("seek"), timeEl = document.getElementById("time");
+  let dragging = false;
+  const fmt = (t) => Math.floor(t / 60) + ":" + pad(Math.floor(t % 60), 2);
+  const dur = () => Math.max(0, ...active().map((v) => v.duration || 0));
+  seek.addEventListener("pointerdown", () => { dragging = true; });
+  addEventListener("pointerup", () => { dragging = false; });
+  seek.addEventListener("input", () => {
+    const t = (seek.value / 1000) * dur();
+    active().forEach((v) => { v.currentTime = t; });
+    timeEl.textContent = fmt(t) + " / " + fmt(dur());
+  });
+  setInterval(() => {
+    const c = clock(); if (!c || dragging) return;
+    const d = dur(); if (!d) return;
+    seek.value = (c.currentTime / d) * 1000;
+    timeEl.textContent = fmt(c.currentTime) + " / " + fmt(d);
+  }, 250);
+
+  // EXPORT: mix all 12 offline using the logged volume moves, write a WAV (plays on any computer)
+  async function getBytes(i) {
+    if (fileOf[i]) return fileOf[i].arrayBuffer();
+    const r = await fetch(vids[i].src); return r.arrayBuffer();
+  }
+  function wavBlob(L, R, sr) {
+    const n = L.length, buf = new ArrayBuffer(44 + n * 4), dv = new DataView(buf);
+    const w = (o, str) => [...str].forEach((c, k) => dv.setUint8(o + k, c.charCodeAt(0)));
+    w(0, "RIFF"); dv.setUint32(4, 36 + n * 4, true); w(8, "WAVEfmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 2, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * 4, true); dv.setUint16(32, 4, true); dv.setUint16(34, 16, true); w(36, "data"); dv.setUint32(40, n * 4, true);
+    for (let k = 0, o = 44; k < n; k++, o += 4) { dv.setInt16(o, Math.max(-1, Math.min(1, L[k])) * 32767, true); dv.setInt16(o + 2, Math.max(-1, Math.min(1, R[k])) * 32767, true); }
+    return new Blob([buf], { type: "audio/wav" });
+  }
+  let exporting = false, pendingExport = false;
+  document.getElementById("export").onclick = async () => {
+    if (exporting) return;
+    const D = dur(), idx = vids.map((v, i) => (v.getAttribute("src") ? i : -1)).filter((i) => i >= 0);
+    if (!idx.length) { setStatus(); return; }
+    if (rec.on) stopRec(false);
+    // no recording? export the whole song with the levels and mutes exactly as they are right now
+    const noRec = rec.t1 == null;
+    if (noRec) {
+      rec.t0 = 0; rec.t1 = D; resetLog();
+      if (sliding) {
+        // slide mode is on: run it in fast-forward over the whole song and use those moves
+        const sim = mkState(), last = vids.map((_, i) => gain(i));
+        for (let t = 0; t < D; t += 0.025) slideStep(sim, mode, t, (i, v) => { v = Math.min(1, Math.max(0, v)); if (Math.abs(v - last[i]) > 0.005) { gainLog[i].push([t, v]); last[i] = v; } });
+        status.textContent = "EXPORTING WITH SLIDE MODE " + mode + " (" + MODES[mode][0] + ")...";
+      }
+    }
+    try { await getBytes(idx[0]); } catch (err) {
+      status.textContent = "THIS BROWSER WON'T LET THE PAGE READ ITS NEIGHBOURS. CHOOSE THE FOLDER WITH THE 12 VIDEOS AND THE EXPORT WILL CONTINUE BY ITSELF";
+      pendingExport = true; document.getElementById("dirin").click();
+      if (noRec) rec.t1 = null;
+      return;
+    }
+    exporting = true;
+    const xb = document.getElementById("xbar"), xi = xb.firstElementChild, prog = (f) => { xi.style.width = Math.round(f * 100) + "%"; };
+    xb.style.display = "block"; prog(0);
+    try {
+      const sr = 44100, len = Math.ceil((rec.t1 - rec.t0) * sr), accL = new Float32Array(len), accR = new Float32Array(len);
+      for (const i of idx) {
+        const done = idx.indexOf(i), tot = idx.length;
+        status.textContent = `MIXING PART ${i + 1} OF ${N}...  ${Math.round((done / tot) * 100)}%`;
+        prog(done / tot);
+        const buf = await new OfflineAudioContext(2, 1, sr).decodeAudioData(await getBytes(i));
+        prog((done + 0.4) / tot);
+        const ctx = new OfflineAudioContext(2, len, sr), src = ctx.createBufferSource(), g = ctx.createGain();
+        src.buffer = buf;
+        [...gainLog[i]].filter((e) => e[0] <= rec.t1).sort((a, b) => a[0] - b[0]).forEach(([t, v]) => g.gain.setValueAtTime(v, Math.max(0, t - rec.t0)));
+        src.connect(g); g.connect(ctx.destination); src.start(0, rec.t0);
+        const out = await ctx.startRendering();
+        prog((done + 0.9) / tot);
+        const l = out.getChannelData(0), r = out.getChannelData(1);
+        for (let k = 0; k < len; k++) { accL[k] += l[k]; accR[k] += r[k]; }
+      }
+      prog(0.97); status.textContent = "WRITING THE WAV FILE...";
+      let peak = 0; for (let k = 0; k < len; k++) peak = Math.max(peak, Math.abs(accL[k]), Math.abs(accR[k]));
+      if (peak > 0.98) { const f = 0.98 / peak; for (let k = 0; k < len; k++) { accL[k] *= f; accR[k] *= f; } }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(wavBlob(accL, accR, sr)); a.download = "two-blobs-mix.wav"; a.click();
+      prog(1); status.textContent = "DONE. two-blobs-mix.wav IS IN YOUR DOWNLOADS";
+      setTimeout(() => { xb.style.display = "none"; }, 2500);
+    } catch (err) { status.textContent = "EXPORT FAILED: " + err.message; document.getElementById("xbar").style.display = "none"; }
+    if (noRec) rec.t1 = null;
+    exporting = false;
+  };
+
+  const playBtn = document.getElementById("play");
+  const isGoing = () => starting || vids.some((v) => v.getAttribute("src") && !v.paused && !v.ended);
+  playBtn.onclick = () => (isGoing() ? pauseAll() : playAll(false));
+  setInterval(() => { playBtn.textContent = isGoing() ? "PAUSE ALL" : "PLAY ALL"; }, 150);
+    document.getElementById("restart").onclick = () => { pauseAll(); playAll(true); };
+</script>
+<script>
+  // Every hover on the big words flashes the header colour; the words' shadow, the circle's shadow and the sub-header
+  // each change colour when hovered too. None of them is ever allowed to match the header colour (or each other).
+  (function () {
+    var P = ["#ff1fa9", "#ffe600", "#00e5ff", "#b6ff00", "#ff6a00", "#8a2be2", "#1a1aff", "#ff2a2a"];
+    var stripes = ["#ff1fa9", "#ffe600", "#00e5ff", "#b6ff00"];
+    var hdr = document.querySelector("header"), h1 = hdr;
+    var bgI = 1, bg = "#ffe600", st = { "--ts": "#ff1fa9", "--cs": "#00e5ff", "--sc": "#1a1aff" }, last = null;
+    function pick(avoid) { var ok = P.filter(function (c) { return avoid.indexOf(c) < 0; }); return ok[Math.floor(Math.random() * ok.length)]; }
+    function others(k) { return [bg].concat(Object.keys(st).filter(function (x) { return x !== k; }).map(function (x) { return st[x]; })); }
+    function paint() { hdr.style.background = bg; hdr.style.setProperty("--tc", st["--ts"] === "#1a1aff" ? "#fff" : "#000"); for (var k in st) hdr.style.setProperty(k, st[k]); }
+    function fix() { for (var k in st) if (st[k] === bg) st[k] = pick(others(k).concat([st[k]])); }
+    function nextBg() { bgI = (bgI + 1) % stripes.length; bg = stripes[bgI]; fix(); paint(); if (bg === "#ffe600") setTimeout(nextBg, 110); }
+    function changeAll() {
+      var used = [bg];
+      for (var k in st) { var c = pick(used.concat([st[k]])); st[k] = c; used.push(c); }
+      paint();
+    }
+    function change(k) { st[k] = pick(others(k).concat([st[k]])); paint(); }
+    paint();
+    h1.addEventListener("mouseover", function (e) {
+      var w = e.target.closest(".w, .ver, #status");
+      if (!w || w === last) { last = w; return; }
+      last = w;
+      nextBg();
+      changeAll();
+    });
+    h1.addEventListener("mouseleave", function () { last = null; });
+  })();
+</script>
+<script>
+  // ---- tooltips: a big black block over the headline while the cursor is on a button ----
+  (function () {
+    var T = {
+      play: "PLAY ALL / PAUSE ALL|One button for both. While the videos are stopped it says PLAY ALL and starts all 12 together, picking up from where you paused. While they are going it says PAUSE ALL and stops them all at that spot. From the very start, or after the song ended, it plays from the top. If you start from the top while REC is on, the recording restarts too.",
+      pause: "PAUSE ALL|Stops all 12 at the spot where they are. PLAY ALL then carries on from there.",
+      restart: "RESTART ALL|Always jumps back to the very start of the song and plays all 12 together. If REC is on, the recording restarts too.",
+      rand: "RANDOM|Shuffles the 12 volumes once. Roughly one in five tiles goes silent.",
+      slide: "RANDOM SLIDE|Toggle. Starts and stops the sliders moving by themselves, in whichever of the 10 SLIDE MODES (0 to 9) is lit. Moves are recorded for EXPORT if REC is on.",
+      "export": "EXPORT MIX (WAV)|If you have not recorded anything, it saves the whole song with every volume and mute exactly as they are right now. And if a SLIDE MODE is running, it plays that mode over the whole song for you (no need to record), so a mode-9 export is just: pick 9, press EXPORT. If you have, it saves what you recorded with REC as one WAV file: the levels at the moment you pressed REC plus every slider and mute move after it, up to STOP REC. It rebuilds the song by its position, so jumping the SONG bar around during a take will confuse it. For a clean file, record in one straight pass. Does not need to play in real time. A black bar with a lime fill appears under this button and fills up while it works, the blue line counts the parts, and the status says DONE when the file is in your Downloads."
+    };
+    for (var id in T) { var b = document.getElementById(id); if (b) b.setAttribute("data-tip", T[id]); }
+    document.querySelector('label[for="pick"]').setAttribute("data-tip", "PICK FILES|Choose your video files by hand if they did not load by themselves. Select all 12 at once (click the first, shift-click the last); they load in name order. You can also drop them on the page. Pick just ONE file whose name ends in a number, like fuzzybutt_001.mp4, and it will look for _002 to _012 next to this page, but only works if those files sit in the same folder as the page.");
+    var MD = [["DRIFT", "Slow random wandering. The original."], ["FAST", "Quick random jumps in volume, each tile on its own beat."], ["TIDE", "Very slow waves, each tile on its own long cycle of 15 to 40 seconds."], ["TREMOLO", "Every tile flutters loud and quiet several times a second."], ["SPOTLIGHT", "One tile at a time leaps to full while the rest drop away. It hops around."], ["ROULETTE", "Only 1 to 3 random tiles are audible, with hard cuts every second or so."], ["WAVE", "A swell of volume travels across the 12 tiles, over and over."], ["GATE", "Every tile snaps fully on and off at random, like a stutter."], ["BREATHE", "All tiles swell in and out together, slowly, with a wobble."], ["CHAOS", "Every tile keeps switching between jumping, fluttering, gating and silence on its own."]];
+    [].slice.call(document.querySelectorAll(".mode")).forEach(function (b, k) { b.setAttribute("data-tip", "MODE " + k + ": " + MD[k][0] + "|" + MD[k][1] + " (Press the " + k + " key too.)"); });
+    var tip = document.getElementById("tip"), hdr = document.querySelector("header"), on = true, tb = document.getElementById("tips");
+    tb.onclick = function () { on = !on; tb.textContent = "TIPS: " + (on ? "ON" : "OFF"); tb.classList.toggle("on", on); if (!on) tip.style.display = "none"; };
+    function show(el) {
+      var parts = el.getAttribute("data-tip").split("|");
+      tip.innerHTML = "<b>" + parts[0] + "</b><span>" + parts[1] + "</span>";
+      var H = hdr.getBoundingClientRect(), R = el.getBoundingClientRect();
+      var w = Math.min(hdr.clientWidth - 32, (el.id === "export" ? 50 : 28) * 16);
+      tip.style.width = w + "px"; tip.style.display = "block";
+      var cx = R.left + R.width / 2 - H.left;
+      var left = Math.max(16, Math.min(cx - 40, hdr.clientWidth - 16 - w));
+      tip.style.left = left + "px";
+      tip.style.setProperty("--ax", Math.max(16, Math.min(cx - left, w - 16)) + "px");
+      tip.style.top = Math.max(4, R.top - H.top - tip.offsetHeight - 14) + "px";
+    }
+    document.addEventListener("mouseover", function (e) {
+      var el = e.target.closest("[data-tip]");
+      if (!el || !on) { tip.style.display = "none"; return; }
+      show(el);
+    });
+    document.addEventListener("mouseout", function (e) { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) tip.style.display = "none"; });
+  })();
+
+  // ---- mute all / unmute all ----
+  (function () {
+    var b = document.getElementById("muteall");
+    var allMuted = function () { return vids.every(function (v) { return v.muted; }); };
+    b.onclick = function () { var m = !allMuted(); vids.forEach(function (_, i) { setMute(i, m); }); };
+    setInterval(function () { b.textContent = allMuted() ? "UNMUTE ALL" : "MUTE ALL"; b.classList.toggle("on", allMuted()); }, 250);
+  })();
+
+  // ---- presets: 4 slots of "all 12 levels + mutes", kept in this browser and saved/loaded as a .json file ----
+  (function () {
+    var slots = [null, null, null, null], storing = false, KEY = "twoBlobsPresets";
+    var btns = [].slice.call(document.querySelectorAll(".pre")), st = document.getElementById("store"), say = function (t) { document.getElementById("status").textContent = t; };
+    try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved && saved.presets) slots = saved.presets.slice(0, 4); } catch (e) {}
+    function show() { btns.forEach(function (b, i) { b.classList.toggle("empty", !slots[i]); }); }
+    function keep() { try { localStorage.setItem(KEY, JSON.stringify({ presets: slots })); } catch (e) {} }
+    function snap() { return { levels: vids.map(function (v) { return +v.volume.toFixed(3); }), muted: vids.map(function (v) { return v.muted; }) }; }
+    function apply(p) { vids.forEach(function (_, i) { setVol(i, p.levels[i] == null ? 1 : p.levels[i]); setMute(i, !!p.muted[i]); }); }
+    st.onclick = function () { storing = !storing; st.classList.toggle("on", storing); say(storing ? "CLICK A NUMBER TO STORE THE CURRENT MIX THERE" : "STORE CANCELLED"); };
+    btns.forEach(function (b, i) {
+      b.onclick = function () {
+        if (storing) { slots[i] = snap(); keep(); show(); storing = false; st.classList.remove("on"); say("STORED CURRENT MIX IN PRESET " + (i + 1)); }
+        else if (slots[i]) { apply(slots[i]); say("PRESET " + (i + 1) + " RECALLED"); }
+        else say("PRESET " + (i + 1) + " IS EMPTY. CLICK STORE, THEN " + (i + 1));
+      };
+    });
+    document.getElementById("savef").onclick = function () {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "two-blobs", version: 1, presets: slots }, null, 2)], { type: "application/json" }));
+      a.download = "two-blobs-presets.json"; a.click(); say("SAVED two-blobs-presets.json TO YOUR DOWNLOADS");
+    };
+    var li = document.getElementById("loadin");
+    document.getElementById("loadf").onclick = function () { li.click(); };
+    li.onchange = function () {
+      var f = li.files[0]; if (!f) return;
+      f.text().then(function (t) {
+        var d = JSON.parse(t);
+        if (!d.presets || !d.presets.length) throw new Error("no presets in that file");
+        slots = [0, 1, 2, 3].map(function (i) { return d.presets[i] || null; }); keep(); show(); say("LOADED PRESETS FROM " + f.name.toUpperCase());
+      }).catch(function (err) { say("COULD NOT READ THAT FILE: " + err.message); });
+      li.value = "";
+    };
+    show();
+  })();
+</script>
+</body>
+</html>

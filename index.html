@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
-<title>TWO BLOBS FUCKING // ALL 12 AT ONCE (LOCAL)</title>
+<title>TWO BLOBS F*CKING // ALL 12 AT ONCE</title>
+<meta name="description" content="All 12 parts of the song playing at once. Build your own mix: per-tile volume, mute, solo, random slide modes, record and export.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TWO BLOBS F*CKING // ALL 12 AT ONCE">
+<meta property="og:description" content="All 12 parts at once. Mix them by hand.">
+<meta property="og:image" content="https://geosalis.github.io/two-blobs/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --pink: #ff1fa9; --lime: #b6ff00; --cyan: #00e5ff; --yellow: #ffe600; --orange: #ff6a00; --purple: #8a2be2; --blue: #1a1aff; --red: #ff2a2a; }
   * { box-sizing: border-box; }
@@ -49,18 +55,41 @@
   #tip::after { content: ""; position: absolute; top: 100%; left: var(--ax, 20px); margin-left: -12px; border: 12px solid transparent; border-top-color: #000; border-bottom: 0; }
   #tip b { display: block; font-size: clamp(1.1rem, 2.6vw, 2rem); line-height: 1; letter-spacing: -.03em; color: var(--yellow); margin-bottom: .25em; font-weight: 900; }
   #tip span { display: block; font-size: clamp(.7rem, 1.2vw, .95rem); line-height: 1.25; letter-spacing: 0; }
-  #status { color: var(--sc, #1a1aff); font-size: .9rem; margin: .2rem 0 0 0; max-width: 60ch; cursor: default; }
+  #status { transition: none; display: inline-block; font-size: .85rem; max-width: 60ch; cursor: default; border: 2px solid #000; padding: .35em .7em; margin: 0 0 0 4px !important; align-self: center; }
+  #status-old { color: var(--sc, #1a1aff); font-size: .9rem; margin: .2rem 0 0 0; max-width: 60ch; cursor: default; }
   #seekbar { display: flex; gap: 12px; align-items: center; padding: 8px 16px; background: var(--cyan); border-bottom: 6px solid var(--pink); color: #000; position: sticky; top: 0; z-index: 5; }
-  #seek { flex: 1; accent-color: var(--blue); height: 28px; }
-  #time { min-width: 11ch; text-align: right; }
-  main { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 12px; }
-  @media (max-width: 1100px) { main { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 760px) { main { grid-template-columns: repeat(2, 1fr); } }
-  .cell { border: 6px solid; position: relative; }
+  #seekbar { padding: 3px 16px !important; border-bottom-width: 4px !important; gap: 10px !important; }
+  #seekbar > span { font-size: .7rem; letter-spacing: .03em; white-space: nowrap; }
+  #seekbar #time { font-size: .7rem; }
+  #seek { flex: 1 1 auto; min-width: 0; accent-color: var(--blue); height: 22px; }
+  #time { min-width: 0; text-align: right; white-space: nowrap; }
+  main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 12px; }
+  /* 4 across at every width; on narrow screens the tile controls stack so they still fit */
+  @media (max-width: 900px) { main { gap: 6px; padding: 6px; } .cell { border-width: 3px; } .cell .tag { flex-wrap: wrap; gap: 3px; padding: 2px 4px; font-size: .62rem; } .cell .tag input[type=range] { height: 14px; } }
+  @media (max-width: 900px) { .btns { flex-wrap: wrap; } .bar { margin-left: 0; max-width: 100%; } body { overflow-x: hidden; } #status { max-width: 100%; } }
+  @media (max-width: 900px) { .bar { --bf: .8rem !important; gap: 8px; } .btns { gap: 6px; } button, label.btn { padding: .55em .8em; } button.mode { min-width: 2.4em; } .mlab { font-size: .8rem; } #status { font-size: .8rem; } }
+  .ch.boom { position: relative; display: inline-block; width: .66em; height: .7em; margin: 0 .02em 0 .06em; z-index: 3; text-shadow: none; pointer-events: auto; }
+  .ch.boom svg { position: absolute; left: 50%; top: 50%; width: 1.1em; height: 1.1em; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+  .h-wave { position: absolute; pointer-events: none; z-index: 0; will-change: transform; opacity: .85; }
+  .mlab { text-align: right; line-height: .95; margin-right: 6px; }
+  .modes { display: inline-flex; align-items: center; gap: 6px; }
+  @media (max-width: 900px) { .btns3 { flex-wrap: wrap; } .modes { flex-wrap: nowrap; width: 100%; gap: 4px; } .modes .mlab { flex: 0 0 auto; line-height: .95; text-align: right; font-size: .7rem; margin-right: 2px; } .modes button.mode { flex: 1 1 0; min-width: 0 !important; padding: .55em 0; font-size: min(.8rem, 3.6vw) !important; } }
+  @media (max-width: 600px) { main { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 6px; gap: 6px; } .cell { border-width: 3px; } .cell .tag { overflow: visible; } .cell .tag > span { font-size: .7rem; } .cell .tag .tb button { font-size: .5rem; letter-spacing: -.05em; padding: 4px 0; white-space: nowrap; overflow: hidden; } .cell .tag input[type=range] { height: 18px; } }
+  .cell { border: 6px solid; position: relative; min-width: 0; }
   .cell .tag { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 3px 8px; font-size: .8rem; }
+  .cell .tag { flex-wrap: wrap; row-gap: 3px; padding-bottom: 8px !important; }
+  .cell .tag > span { flex: 0 0 auto; }
+  .cell .tag input[type=range] { flex: 1 1 0; min-width: 0; }
+  .cell .tag .tb { flex: 1 0 100%; display: flex; gap: 4px; }
+  .cell .tag .tb button { flex: 1 1 0; min-width: 0 !important; padding: 3px 2px; font-size: .62rem; }
   .cell .tag button { padding: 2px 8px; font-size: .68rem; border-width: 2px; min-width: 6.5em; }
   .cell .tag input[type=range] { flex: 1; min-width: 0; accent-color: var(--blue); }
   .cell.audio .tag button { background: var(--red); color: var(--yellow); }
+  .cell .ytbox { display:none; width:100%; aspect-ratio:16/9; background:var(--purple); overflow:hidden; position:relative; }
+  .yt-mode .cell .ytbox { display:block; }
+  .yt-mode .cell video { display:none; }
+  .cell .ytbox iframe { width:100%; height:100%; display:block; pointer-events:none; }
+  .cell .ytbox .cover { position: absolute; inset: 0; z-index: 2; background: #000 center / cover no-repeat; pointer-events: none; }
   .cell video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--purple); object-fit: cover; cursor: pointer; }
   .cell.audio { outline: 6px dashed var(--red); outline-offset: 2px; }
   .cell:nth-child(6n+1) { border-color: var(--pink);   } .cell:nth-child(6n+1) .tag { background: var(--pink);   color: var(--yellow); }
@@ -76,7 +105,7 @@
 <header>
   <div id="tip"></div><div class="title"><h1>
       <span class="ln l1"><span class="w w1">TWO</span> <span class="w w2">BLOBS</span></span>
-      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v13</span></span></span>
+      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v31</span></span></span>
     </h1></div>
   <div class="bar"><div class="btns">
     <button class="big" id="play">PLAY ALL</button>
@@ -99,39 +128,109 @@
       <input id="loadin" type="file" accept=".json,application/json" style="display:none">
       <button id="pickdir" data-tip="PICK FOLDER|Choose a whole folder of videos. It loads the first 12 videos in it, in name order (so fuzzybutt_001 to fuzzybutt_012 load in order). This is the easy way to use a different set of files, no matter what they are called.">PICK FOLDER</button>
       <input id="dirin" type="file" webkitdirectory multiple style="display:none">
-      <button id="tips" class="on" data-tip="TIPS ON / OFF|Turns these big explanation blocks on or off. Red = on.">TIPS: ON</button>
+      <button id="srcbtn" data-tip="SOURCE|Shows where the 12 videos are coming from right now. YOUTUBE: streams over the internet, so no files are needed, but EXPORT is off. LOCAL FILES: your own 12 videos, works offline and EXPORT works. Click to switch. Switching to local files only works if they sit next to this page; otherwise use PICK FILES or PICK FOLDER, which switch to local files by themselves.">SOURCE: ...</button>
     </div>
 
-    <div class="btns btns3"><span class="mlab" data-tip="SLIDE MODES|Ten different ways RANDOM SLIDE can move the sliders. Click a number, or press the number key 0 to 9. Clicking a number starts sliding right away in that mode. RANDOM SLIDE: ON/OFF stops and starts it.">SLIDE MODE</span><button class="mode" data-tip="MODE 0|">0</button><button class="mode" data-tip="MODE 1|">1</button><button class="mode" data-tip="MODE 2|">2</button><button class="mode" data-tip="MODE 3|">3</button><button class="mode" data-tip="MODE 4|">4</button><button class="mode" data-tip="MODE 5|">5</button><button class="mode" data-tip="MODE 6|">6</button><button class="mode" data-tip="MODE 7|">7</button><button class="mode" data-tip="MODE 8|">8</button><button class="mode" data-tip="MODE 9|">9</button></div>
-    <div id="status">LOOKING FOR VIDEOS NEXT TO THIS PAGE...</div>
+    <div class="btns btns3"><span class="modes"><span class="mlab" data-tip="SLIDE MODES|Ten different ways RANDOM SLIDE can move the sliders. Click a number, or press the number key 0 to 9. Clicking a number starts sliding right away in that mode. RANDOM SLIDE: ON/OFF stops and starts it.">SLIDE<br>MODE</span><button class="mode" data-tip="MODE 0|">0</button><button class="mode" data-tip="MODE 1|">1</button><button class="mode" data-tip="MODE 2|">2</button><button class="mode" data-tip="MODE 3|">3</button><button class="mode" data-tip="MODE 4|">4</button><button class="mode" data-tip="MODE 5|">5</button><button class="mode" data-tip="MODE 6|">6</button><button class="mode" data-tip="MODE 7|">7</button><button class="mode" data-tip="MODE 8|">8</button><button class="mode" data-tip="MODE 9|">9</button></span> <button id="tips" class="on" data-tip="TOOLTIPS ON / OFF|Turns these big explanation blocks on or off. Red = on.">TOOLTIPS: ON</button> <button id="nfobtn" class="on" data-tip="SIZE NFO|Shows each tile's picture quality and width (like 360p @ 225px) in its corner, whether the tile is playing or paused. Red = on. Click to hide it, click again to bring it back.">NFO</button> <div id="status">LOOKING FOR VIDEOS NEXT TO THIS PAGE...</div></div>
   </div>
 </header>
-<div id="seekbar" data-tip="SONG BAR|Drag to jump all 12 videos to the same spot together. Heads up: while REC is on, jumps are not recorded properly yet, so for a clean export play straight through."><span>SONG</span><input id="seek" type="range" min="0" max="1000" value="0" step="1"><span id="time">0:00 / 0:00</span></div>
+<div id="seekbar" data-tip="SONG BAR|Drag to jump all 12 videos to the same spot together. Heads up: while REC is on, jumps are not recorded properly yet, so for a clean export play straight through."><span>SKIP AROUND</span><input id="seek" type="range" min="0" max="1000" value="0" step="1"><span id="time">0:00 / 0:00</span></div>
 <main id="grid"></main>
 <footer>
-  The 12 files are found automatically when they sit next to this page named Flaming_Lips_Two_Blobs_Fucking_001.mp4 to _012.mp4 (1.mp4 to 12.mp4 and part1.mp4 also work).
-  Different files? Click PICK FILES (or drop them on the page) and select all 12; they go in name order.
-  All 12 start with sound on. Every tile has its own MUTED / SOUND ON button and volume slider, so any mix can play at once. The SONG bar jumps all 12 together. RANDOM shuffles the volumes once; RANDOM SLIDE keeps them wandering. EXPORT MIX saves the sound exactly as you played it (every slider move between REC and STOP REC is remembered) as a WAV file.
+  <p>WHAT THIS IS: all 12 parts of the song playing at once, in sync. Every tile has its own PLAY / PAUSE, SOUND ON / MUTED and volume slider, so you build the mix by hand. The SONG bar jumps all 12 together.</p>
+  <p>WHERE THE VIDEOS COME FROM (SOURCE button): on the web they stream from YouTube. Opened on your own computer, the page looks for the 12 files next to it first (Flaming_Lips_Two_Blobs_Fucking_001.mp4 to _012.mp4, or 1.mp4 to 12.mp4, or part1.mp4) and falls back to YouTube if there are none. PICK FILES or PICK FOLDER (or dropping files on the page) uses your own files and switches the source to LOCAL FILES.</p>
+  <p>MOVING THE MIX: RANDOM shuffles the volumes once. RANDOM SLIDE keeps them wandering in one of 10 SLIDE MODES (press 0 to 9). MUTE ALL silences everything. Presets 1 to 4 hold a whole mix: click STORE, then a number, to save it. SAVE FILE and LOAD FILE keep the presets as a file.</p>
+  <p>SAVING THE SOUND: REC remembers every slider and mute move until STOP REC. EXPORT MIX (WAV) saves that mix as a WAV file. Export needs the local files; YouTube does not let a page read its sound.</p>
+  <p>HELP: TOOLTIPS shows a big explanation block over the title when you point at a button. NFO shows each tile's picture size and quality.</p>
 </footer>
 
 <script>
   const N = 12;
   const grid = document.getElementById("grid"), status = document.getElementById("status");
-  const cells = [], vids = [];
+  const cells = [], vids = [], els = [];
+  let ytV = null;
   let timer = null, userPaused = false;
+
+  // ---- HYBRID: on the web it streams from YouTube; opened locally it looks for the 12 files next to the page, and falls back to YouTube if there are none ----
+  const IDS = ["-SwWHA3kY24","nQYkcuviRMg","7Fe9aTkBLag","TpdzrxNcFaw","XKodsyQY3TQ","rBqzuTniW4Y","y8Xby_vsFQY","OQufrhhOHc4","QQkQJozEHr0","kbfccxtYCS0","BfgiIRkqSwI","p70eNxpokGg"];
+  const isWeb = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\]|0\.0\.0\.0)/.test(location.hostname);
+  let ytMode = false;
+  class YTV {
+    constructor(i, host) { this.i = i; this.host = host; this.box = host.parentNode; this.p = null; this.ok = false; this._m = false; this._v = 1; this._paused = true; this._t = 0; this._cb = []; this.onerror = null; this.bad = false; }
+    mount() {
+      this.p = new YT.Player(this.host, { videoId: IDS[this.i], width: "100%", height: "100%", playerVars: { playsinline: 1, rel: 0, controls: 0, fs: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3 },
+        events: { onStateChange: (e) => { this._showCover(e.data !== 1 && e.data !== 3); }, onReady: () => { this.ok = true; this._apply(); this._showCover(true); try { this.p.setPlaybackQuality("small"); } catch (e) {} this._cov = true; this._q = document.createElement("div"); this._q.style.cssText = "position:absolute;left:4px;bottom:4px;background:#000;color:#0f0;font:700 11px monospace;padding:2px 5px;z-index:3;pointer-events:none"; this.box.appendChild(this._q); setInterval(() => { const q = this.p.getPlaybackQuality(); this._q.style.display = window.nfoOn !== false ? "block" : "none"; this._q.textContent = ({tiny:"144p",small:"240p",medium:"360p",large:"480p",hd720:"720p",hd1080:"1080p",highres:"HIGH"}[q] || q) + " @ " + (this.box.offsetWidth) + "px"; }, 1000); this._cb.forEach((f) => f()); this._cb = []; ytCount(); }, onError: (e) => { this.bad = true; this._showCover(false); status.textContent = "PART " + (this.i + 1) + " WON'T STREAM (YOUTUBE ERROR " + e.data + ")"; } } });
+    }
+    _showCover(on) {
+      this._cov = on;
+      const box = this.box; if (!box) return;
+      let c = box.querySelector(".cover");
+      if (!c) { c = document.createElement("div"); c.className = "cover"; c.style.backgroundImage = "url(https://i.ytimg.com/vi/" + IDS[this.i] + "/mqdefault.jpg)"; box.appendChild(c); }
+      c.style.display = (on && !this.bad) ? "block" : "none";
+    }
+    _apply() { if (!this.ok) return; this._m ? this.p.mute() : this.p.unMute(); this.p.setVolume(Math.round(this._v * 100)); }
+    get src() { return IDS[this.i]; }
+    getAttribute(n) { return n === "src" ? IDS[this.i] : null; }
+    removeAttribute() {} load() {}
+    addEventListener(n, f) { if (this.ok) f(); else this._cb.push(f); }
+    get readyState() { return (!this.ok || this.bad) ? 0 : (this.p.getPlayerState() === 3 ? 2 : 4); }
+    get muted() { return this._m; } set muted(x) { this._m = !!x; this._apply(); }
+    get volume() { return this._v; } set volume(x) { this._v = x; this._apply(); }
+    get paused() { return this._paused; }
+    get ended() { return this.ok && this.p.getPlayerState() === 0; }
+    get duration() { return this.ok ? (this.p.getDuration() || 0) : 0; }
+    get currentTime() { return this.ok ? this.p.getCurrentTime() : this._t; }
+    set currentTime(t) { this._t = t; if (this.ok) this.p.seekTo(t, true); }
+    play() { this._paused = false; if (this.ok) this.p.playVideo(); return Promise.resolve(); }
+    pause() { this._paused = true; if (this.ok) this.p.pauseVideo(); }
+  }
+  window.nfoOn = true;
+  document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#nfobtn"); if (!b) return; window.nfoOn = !window.nfoOn; b.classList.toggle("on", window.nfoOn); (ytV || []).forEach((v) => v._q && (v._q.style.display = window.nfoOn ? "block" : "none")); });
+  function ytCount() { const n = vids.filter((v) => v.ok).length; status.textContent = n < N ? `${n} OF ${N} YOUTUBE STREAMS READY...` : "ALL 12 STREAMING FROM YOUTUBE. HIT PLAY ALL"; }
+  const srcBtn = () => document.getElementById("srcbtn");
+  function swapIn(list) { vids.forEach((old, i) => { const n = list[i]; if (old === n) return; n.muted = old.muted; n.volume = old.volume; old.pause(); vids[i] = n; }); }
+  function useYouTube() {
+    if (ytMode) return; ytMode = true;
+    document.documentElement.classList.add("yt-mode");
+    const first = !ytV;
+    if (first) ytV = vids.map((_, i) => new YTV(i, cells[i].querySelector(".ytbox > div")));
+    swapIn(ytV);
+    srcBtn() && (srcBtn().textContent = "SOURCE: YOUTUBE");
+    if (first) {
+      status.textContent = "LOADING 12 YOUTUBE STREAMS...";
+      const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(s);
+      window.onYouTubeIframeAPIReady = () => ytV.forEach((v) => v.mount());
+    } else ytCount();
+  }
+  function useLocal() {
+    if (!ytMode) return; ytMode = false;
+    document.documentElement.classList.remove("yt-mode");
+    swapIn(els);
+    srcBtn() && (srcBtn().textContent = "SOURCE: LOCAL FILES");
+  }
 
   for (let i = 0; i < N; i++) {
     const c = document.createElement("div");
     c.className = "cell";
-    c.innerHTML = `<div class="tag"><span>PART ${i + 1}</span><input type="range" min="0" max="100" value="100" aria-label="volume"><button class="mute" data-i="${i}">SOUND ON</button></div><video playsinline preload="auto" muted></video>`;
+    c.innerHTML = `<div class="tag"><span>PART ${i + 1}</span><input type="range" min="0" max="100" value="100" aria-label="volume"><div class="tb"><button class="solo" data-i="${i}" data-tip="SOLO THIS PART|Mutes the other 11 so you hear only this one. Click again to bring everyone back.">SOLO</button><button class="pp" data-i="${i}" data-tip="PLAY / PAUSE THIS PART|Plays or pauses just this one part, on its own. The others keep going. A part you paused this way stays paused (the page will not restart it) until you press its button again or hit PLAY ALL.">PLAY</button><button class="mute" data-i="${i}">SOUND ON</button></div></div><video playsinline preload="auto" muted></video><div class="ytbox"><div></div></div>`;
     grid.appendChild(c);
-    cells.push(c); vids.push(c.querySelector("video"));
+    cells.push(c); vids.push(c.querySelector("video")); els.push(vids[i]);
   }
 
+  // per-tile play / pause: a part you pause by hand stays paused until you play it again or hit PLAY ALL
+  const held = new Set();
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".pp"); if (!b) return;
+    const i = +b.dataset.i, v = vids[i];
+    if (v.readyState === 0) { status.textContent = "PART " + (i + 1) + " ISN'T AVAILABLE"; return; }
+    if (v.paused || v.ended) { held.delete(i); if (userPaused) { const c = clock(); if (c && c !== v) v.currentTime = c.currentTime; } v.play().catch(() => {}); }
+    else { held.add(i); v.pause(); }
+  });
+  setInterval(() => { cells.forEach((c, i) => { const b = c.querySelector(".pp"), v = vids[i]; if (!b) return; const t = v.readyState === 0 && (v.bad || !v.getAttribute("src")) ? "N/A" : (v.paused || v.ended ? "PLAY" : "PAUSE"); if (b.textContent !== t) b.textContent = t; }); }, 250);
   // each tile has its own mute button and volume slider; any mix of sounds can play together
   // every change is logged against song time so the mix can be exported exactly as it was played
   const active = () => vids.filter((v) => v.getAttribute("src") && v.readyState > 0);
-  const clock = () => active()[0];
+  const clock = () => active().find((v) => !held.has(vids.indexOf(v))) || active()[0];
   const gainLog = vids.map(() => []);
   const gain = (i) => (vids[i].muted ? 0 : vids[i].volume);
   function logGain(i) {
@@ -249,7 +348,7 @@
   modeBtns[0].classList.add("on");
   addEventListener("keydown", (e) => { if (e.metaKey || e.ctrlKey || e.altKey || /input|textarea/i.test((e.target.tagName || ""))) return; if (/^[0-9]$/.test(e.key)) pickMode(+e.key); });
 
-  const loaded = () => vids.filter((v) => v.src).length;
+  const loaded = () => els.filter((v) => v.getAttribute("src")).length;
   function setStatus() {
     const n = loaded();
     status.textContent = n === 0 ? "NO VIDEOS FOUND. OPEN THIS PAGE WITH THE \"Open Two Blobs\" LAUNCHER, OR CLICK PICK FILES AND SELECT ALL 12" : n < N ? `FOUND ${n} OF ${N}. PICK FILES TO ADD THE REST` : "ALL 12 LOADED. HIT PLAY ALL";
@@ -263,7 +362,7 @@
     const cands = [];
     patterns.forEach((p) => exts.forEach((e) => cands.push(encodeURIComponent(p(i + 1)) + "." + e)));
     let k = 0;
-    const v = vids[i];
+    const v = els[i];
     const tryNext = () => {
       if (k >= cands.length) { v.onerror = null; v.removeAttribute("src"); return; }
       v.onerror = tryNext;
@@ -273,12 +372,29 @@
     v.addEventListener("loadedmetadata", () => { v.onerror = null; setStatus(); }, { once: true });
     tryNext();
   }
-  vids.forEach((_, i) => probe(i));
-  setTimeout(setStatus, 2000);
+  document.getElementById("srcbtn").onclick = () => {
+    if (ytMode) {
+      status.textContent = "LOOKING FOR THE 12 FILES NEXT TO THIS PAGE...";
+      els.forEach((v, i) => { if (!v.getAttribute("src")) probe(i); });
+      setTimeout(() => { if (loaded() > 0) { useLocal(); setStatus(); } else status.textContent = "NO VIDEO FILES NEXT TO THIS PAGE. USE PICK FILES OR PICK FOLDER, WHICH SWITCH TO LOCAL FILES BY THEMSELVES"; }, 2500);
+    } else if (location.protocol === "file:") status.textContent = "YOUTUBE WON'T PLAY ON A DOUBLE-CLICKED FILE. OPEN THE WEB VERSION FOR THE YOUTUBE STREAMS";
+    else useYouTube();
+  };
+  if (isWeb) useYouTube();
+  else {
+    vids.forEach((_, i) => probe(i));
+    srcBtn().textContent = "SOURCE: LOCAL FILES";
+    setTimeout(() => {
+      if (loaded() > 0) { setStatus(); return; }
+      if (location.protocol === "file:") status.textContent = "NO VIDEOS NEXT TO THIS PAGE, AND YOUTUBE WON'T PLAY ON A DOUBLE-CLICKED FILE. USE THE \"Open Two Blobs\" LAUNCHER, PICK FILES, OR OPEN THE WEB VERSION";
+      else useYouTube();
+    }, 2500);
+  }
 
   const fileOf = [];
   // Manual picking / dropping: sort by natural name
   function useFiles(files) {
+    if (ytMode) useLocal();
     const list = [...files].filter((f) => f.type.startsWith("video/") || /\.(mp4|mov|m4v|webm)$/i.test(f.name))
       .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
     if (!list.length) { status.textContent = "NO VIDEO FILES IN THAT SELECTION"; return; }
@@ -286,7 +402,7 @@
     const m = list.length === 1 && list[0].name.match(/^(.*?)(\d+)(\.[A-Za-z0-9]+)$/);
     if (m) {
       const [, prefix, num, ext] = m, w = num.length, mine = parseInt(num, 10) - 1;
-      vids.forEach((v, i) => {
+      els.forEach((v, i) => {
         v.onerror = null;
         if (i === mine) { fileOf[i] = list[0]; v.src = URL.createObjectURL(list[0]); }
         else { fileOf[i] = null; v.src = encodeURIComponent(prefix + String(i + 1).padStart(w, "0") + ext); }
@@ -296,7 +412,7 @@
       setTimeout(() => { const n = loaded(); status.textContent = n >= N ? "ALL 12 LOADED. HIT PLAY ALL" : `FOUND ${n} OF ${N}. THE BROWSER CANNOT SEE FILES NEXT TO A PICKED FILE FROM HERE: USE PICK FOLDER, OR SELECT ALL 12 AT ONCE`; }, 2500);
       return;
     }
-    list.slice(0, N).forEach((f, i) => { fileOf[i] = f; vids[i].onerror = null; vids[i].src = URL.createObjectURL(f); vids[i].load(); });
+    list.slice(0, N).forEach((f, i) => { fileOf[i] = f; els[i].onerror = null; els[i].src = URL.createObjectURL(f); els[i].load(); });
     status.textContent = `LOADED ${Math.min(list.length, N)} FILES` + (list.length > N ? ` (IGNORED ${list.length - N} EXTRA)` : "") + ". HIT PLAY ALL";
   }
   document.getElementById("pickdir").onclick = () => document.getElementById("dirin").click();
@@ -319,6 +435,7 @@
     if (!resume && rec.on) { resetLog(); rec.t0 = 0; }
     status.textContent = resume ? "RESUMING..." : "BUFFERING...";
     const at = resume ? c.currentTime : 0;
+    held.clear();
     a.forEach((v) => { v.pause(); v.currentTime = at; });
     const t0 = Date.now();
     starting = true;
@@ -336,10 +453,11 @@
   function resync() {
     const c = clock(); if (!c || userPaused) return;
     const a = active();
-    a.forEach((v) => { if (v !== c && Math.abs(v.currentTime - c.currentTime) > 0.08) v.currentTime = c.currentTime; });
-    // if any part is still buffering, hold everyone so they stay together
-    const stalled = a.some((v) => v.readyState < 3 && !v.ended);
-    a.forEach((v) => { if (stalled) v.pause(); else if (v.paused && !c.ended) v.play().catch(() => {}); });
+    const TH = ytMode ? 1.2 : 0.4, going = a.filter((v) => !held.has(vids.indexOf(v)));
+    going.forEach((v) => { if (v !== c && Math.abs(v.currentTime - c.currentTime) > TH) v.currentTime = c.currentTime; });
+    // local files: if any part is still buffering, hold everyone so they stay together (YouTube streams just keep going)
+    const stalled = !ytMode && going.some((v) => v.readyState < 3 && !v.ended);
+    going.forEach((v) => { if (stalled) v.pause(); else if (v.paused && !c.ended) v.play().catch(() => {}); });
   }
   function pauseAll() { userPaused = true; starting = false; clearInterval(timer); vids.forEach((v) => v.pause()); status.textContent = "PAUSED"; }
 
@@ -443,27 +561,77 @@
     var P = ["#ff1fa9", "#ffe600", "#00e5ff", "#b6ff00", "#ff6a00", "#8a2be2", "#1a1aff", "#ff2a2a"];
     var stripes = ["#ff1fa9", "#ffe600", "#00e5ff", "#b6ff00"];
     var hdr = document.querySelector("header"), h1 = hdr;
+    var tcWhite = false;
     var bgI = 1, bg = "#ffe600", st = { "--ts": "#ff1fa9", "--cs": "#00e5ff", "--sc": "#1a1aff" }, last = null;
     function pick(avoid) { var ok = P.filter(function (c) { return avoid.indexOf(c) < 0; }); return ok[Math.floor(Math.random() * ok.length)]; }
     function others(k) { return [bg].concat(Object.keys(st).filter(function (x) { return x !== k; }).map(function (x) { return st[x]; })); }
-    function paint() { hdr.style.background = bg; hdr.style.setProperty("--tc", st["--ts"] === "#1a1aff" ? "#fff" : "#000"); for (var k in st) hdr.style.setProperty(k, st[k]); }
+    function paint() { hdr.style.background = bg; hdr.style.setProperty("--tc", (tcWhite || st["--ts"] === "#1a1aff") ? "#fff" : "#000"); for (var k in st) hdr.style.setProperty(k, st[k]); }
     function fix() { for (var k in st) if (st[k] === bg) st[k] = pick(others(k).concat([st[k]])); }
     function nextBg() { bgI = (bgI + 1) % stripes.length; bg = stripes[bgI]; fix(); paint(); if (bg === "#ffe600") setTimeout(nextBg, 110); }
     function changeAll() {
+      tcWhite = Math.random() < 0.5; // half the flashes turn the title white, half black
       var used = [bg];
       for (var k in st) { var c = pick(used.concat([st[k]])); st[k] = c; used.push(c); }
       paint();
     }
     function change(k) { st[k] = pick(others(k).concat([st[k]])); paint(); }
     paint();
-    h1.addEventListener("mouseover", function (e) {
-      var w = e.target.closest(".w, .ver, #status");
-      if (!w || w === last) { last = w; return; }
+    var BOOM = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="49.6,-0.9 59.2,27.0 80.2,8.5 69.5,34.2 102.1,34.3 73.5,48.5 103.0,63.4 67.0,63.2 79.8,98.5 57.4,74.8 52.3,92.7 43.2,70.6 24.8,88.6 31.1,66.0 -2.3,67.5 23.9,49.9 0.1,33.8 31.0,36.4 20.0,1.0 43.2,24.3" style="fill:var(--b1,#ff6a00)"/><polygon points="49.1,21.0 53.5,37.9 68.8,26.3 61.4,42.6 82.6,42.0 63.0,49.0 78.6,61.4 60.4,58.9 70.5,74.5 53.5,62.7 52.0,79.7 44.4,63.8 34.4,74.6 40.4,58.0 22.4,57.5 36.2,49.9 18.4,41.4 37.8,42.2 30.7,26.5 45.3,37.6" style="fill:var(--b2,#ffe600)"/></svg>';
+    [].slice.call(document.querySelectorAll(".w")).forEach(function (w) {
+      var t = w.textContent; w.textContent = "";
+      t.split("").forEach(function (ch, n) { var s = document.createElement("span"); if (w.classList.contains("w3") && n === 1) { s.className = "ch boom"; s.setAttribute("aria-label", "U"); s.innerHTML = BOOM; } else { s.className = "ch"; s.textContent = ch; } w.appendChild(s); });
+    });
+    var bflip = false;
+    function boomSet() { hdr.style.setProperty("--b1", bflip ? "#ffe600" : "#ff6a00"); hdr.style.setProperty("--b2", bflip ? "#ff6a00" : "#ffe600"); }
+    function boomFlip() { var n = 0; (function t() { bflip = !bflip; boomSet(); if (++n < 7) setTimeout(t, 55); })(); }
+    boomSet();
+    // opposite-direction colour waves: move the cursor up inside the banner and a wave sweeps down (and so on)
+    var wx = 0, wy = 0, lx = null, ly = null, live = 0;
+    function wave(dir) {
+      if (live > 3) return; live++;
+      var r = hdr.getBoundingClientRect(), vert = dir === "down" || dir === "up", L = vert ? r.height : r.width, size = L * 0.55;
+      var el = document.createElement("div"); el.className = "h-wave";
+      // one hard bar, one solid colour
+      el.style.background = P[Math.floor(Math.random() * P.length)];
+      var tilt = (Math.random() < .5 ? -1 : 1) * (8 + Math.random() * 16);
+      if (vert) { el.style.height = size + "px"; el.style.left = "-40%"; el.style.right = "-40%"; el.style.top = "0"; }
+      else { el.style.width = size + "px"; el.style.top = "-40%"; el.style.bottom = "-40%"; el.style.left = "0"; el.style.right = "auto"; }
+      hdr.insertBefore(el, hdr.firstChild);
+      var from = -size * 1.3, to = L + size * 0.3;
+      var a = dir === "down" ? [from, to] : dir === "up" ? [to, from] : dir === "right" ? [from, to] : [to, from];
+      var tr = function (v) { return (vert ? "translateY(" : "translateX(") + v + "px) rotate(" + tilt + "deg)"; };
+      el.animate([{ transform: tr(a[0]) }, { transform: tr(a[1]) }], { duration: 320, easing: "linear" }).onfinish = function () { el.remove(); live--; };
+    }
+    hdr.addEventListener("mousemove", function (e) {
+      if (lx === null) { lx = e.clientX; ly = e.clientY; return; }
+      wx += e.clientX - lx; wy += e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      if (Math.abs(wx) < 50 && Math.abs(wy) < 50) return;
+      // cursor going up -> wave comes down, cursor going down -> wave goes up, left -> right, right -> left
+      var dir = Math.abs(wy) >= Math.abs(wx) ? (wy < 0 ? "down" : "up") : (wx < 0 ? "right" : "left");
+      wx = wy = 0; wave(dir);
+    });
+    hdr.addEventListener("mouseleave", function () { lx = null; wx = wy = 0; });
+    // the status box has its own colour, picked fresh whenever its words or a flash change; the text is black or white, whichever reads better on it
+    var stEl = document.getElementById("status");
+    function statusColor() {
+      var c = P[Math.floor(Math.random() * P.length)]; if (c === bg) c = P[(P.indexOf(c) + 3) % P.length];
+      var r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+      stEl.style.background = c; stEl.style.color = (0.299 * r + 0.587 * g + 0.114 * b) > 140 ? "#000" : "#fff";
+    }
+    statusColor();
+    new MutationObserver(statusColor).observe(stEl, { childList: true, characterData: true, subtree: true });
+    var HOT = ".ch, .ver, #status, button, label.btn, .mlab, input[type=range], .cell video, .cell .tag";
+    document.addEventListener("mouseover", function (e) {
+      var w = e.target.closest ? e.target.closest(HOT) : null;
+      if (!w) { last = null; return; }
+      if (w === last) return;
       last = w;
       nextBg();
       changeAll();
+      boomFlip();
+      statusColor();
     });
-    h1.addEventListener("mouseleave", function () { last = null; });
+    document.addEventListener("mouseleave", function () { last = null; });
   })();
 </script>
 <script>
@@ -482,7 +650,7 @@
     var MD = [["DRIFT", "Slow random wandering. The original."], ["FAST", "Quick random jumps in volume, each tile on its own beat."], ["TIDE", "Very slow waves, each tile on its own long cycle of 15 to 40 seconds."], ["TREMOLO", "Every tile flutters loud and quiet several times a second."], ["SPOTLIGHT", "One tile at a time leaps to full while the rest drop away. It hops around."], ["ROULETTE", "Only 1 to 3 random tiles are audible, with hard cuts every second or so."], ["WAVE", "A swell of volume travels across the 12 tiles, over and over."], ["GATE", "Every tile snaps fully on and off at random, like a stutter."], ["BREATHE", "All tiles swell in and out together, slowly, with a wobble."], ["CHAOS", "Every tile keeps switching between jumping, fluttering, gating and silence on its own."]];
     [].slice.call(document.querySelectorAll(".mode")).forEach(function (b, k) { b.setAttribute("data-tip", "MODE " + k + ": " + MD[k][0] + "|" + MD[k][1] + " (Press the " + k + " key too.)"); });
     var tip = document.getElementById("tip"), hdr = document.querySelector("header"), on = true, tb = document.getElementById("tips");
-    tb.onclick = function () { on = !on; tb.textContent = "TIPS: " + (on ? "ON" : "OFF"); tb.classList.toggle("on", on); if (!on) tip.style.display = "none"; };
+    tb.onclick = function () { on = !on; tb.textContent = "TOOLTIPS: " + (on ? "ON" : "OFF"); tb.classList.toggle("on", on); if (!on) tip.style.display = "none"; };
     function show(el) {
       var parts = el.getAttribute("data-tip").split("|");
       tip.innerHTML = "<b>" + parts[0] + "</b><span>" + parts[1] + "</span>";
@@ -501,6 +669,15 @@
       show(el);
     });
     document.addEventListener("mouseout", function (e) { if (!e.relatedTarget || !e.relatedTarget.closest || !e.relatedTarget.closest("[data-tip]")) tip.style.display = "none"; });
+  })();
+
+  (function () {
+    function add(sel, txt) { var el = document.querySelector(sel); if (el) el.setAttribute("data-tip", el.getAttribute("data-tip") + " " + txt); }
+    add("#export", "EXPORT ONLY WORKS ON LOCAL FILES. When the source is YOUTUBE it is off, because YouTube does not let a page read its sound. Click SOURCE to switch to your own files first.");
+    add('label[for="pick"]', "Picking files switches the source to LOCAL FILES.");
+    add("#pickdir", "Picking a folder switches the source to LOCAL FILES.");
+    add("#play", "In YOUTUBE mode the tiles can drift a little, so the page nudges them back into step every few seconds.");
+    add("#seekbar", "In YOUTUBE mode a jump can take a moment while every stream catches up.");
   })();
 
   // ---- mute all / unmute all ----
@@ -545,6 +722,29 @@
       li.value = "";
     };
     show();
+  })();
+  { const ex = document.getElementById("export"), orig = ex.onclick; ex.onclick = (e) => { if (ytMode) { status.textContent = "EXPORT NEEDS THE LOCAL FILES. CLICK SOURCE TO SWITCH TO LOCAL FILES (OR USE PICK FILES / PICK FOLDER), THEN EXPORT"; return; } return orig.call(ex, e); }; }
+  // ---- SOLO per tile ----
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest(".solo"); if (!b) return;
+    const i = +b.dataset.i, onlyMe = !vids[i].muted && vids.every((v, k) => k === i || v.muted);
+    vids.forEach((_, k) => setMute(k, onlyMe ? false : k !== i));
+  });
+  setInterval(() => { cells.forEach((c, i) => { const b = c.querySelector(".solo"); if (b) b.classList.toggle("on", !vids[i].muted && vids.every((v, k) => k === i || v.muted)); }); }, 250);
+
+  // ---- SPACEBAR = play / pause all ----
+  addEventListener("keydown", (e) => {
+    if (e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (/input|textarea|button|select/i.test(e.target.tagName || "")) return;
+    e.preventDefault(); document.getElementById("play").click();
+  });
+
+  // ---- remember the mix (volumes and mutes) between visits ----
+  (function () {
+    const KEY = "twoBlobsLastMix";
+    try { const m = JSON.parse(localStorage.getItem(KEY) || "null"); if (m && m.v && m.v.length === N) vids.forEach((_, i) => { setVol(i, m.v[i]); setMute(i, !!m.m[i]); }); } catch (e) {}
+    let last = "";
+    setInterval(() => { const snap = JSON.stringify({ v: vids.map((v) => +v.volume.toFixed(2)), m: vids.map((v) => !!v.muted) }); if (snap !== last) { last = snap; try { localStorage.setItem(KEY, snap); } catch (e) {} } }, 1500);
   })();
 </script>
 </body>

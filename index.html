@@ -747,5 +747,6 @@
     setInterval(() => { const snap = JSON.stringify({ v: vids.map((v) => +v.volume.toFixed(2)), m: vids.map((v) => !!v.muted) }); if (snap !== last) { last = snap; try { localStorage.setItem(KEY, snap); } catch (e) {} } }, 1500);
   })();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "be704a3c6db84247a0b78707901fbc52"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

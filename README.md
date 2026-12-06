@@ -7,3 +7,5 @@ Plays all 12 parts of the song at once, in sync. Per-tile PLAY / PAUSE, SOLO, vo
 Local files are not included. Name them `Flaming_Lips_Two_Blobs_Fucking_001.mp4` to `_012.mp4` and put them next to `index.html`, or use PICK FILES / PICK FOLDER, or drop them on the page. Nothing is uploaded anywhere.
 
 Live page: https://geosalis.github.io/two-blobs/
+
+This page counts anonymous visits (no cookies, no personal data) with Cloudflare Web Analytics.

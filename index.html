@@ -105,7 +105,7 @@
 <header>
   <div id="tip"></div><div class="title"><h1>
       <span class="ln l1"><span class="w w1">TWO</span> <span class="w w2">BLOBS</span></span>
-      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v31</span></span></span>
+      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v32</span></span></span>
     </h1></div>
   <div class="bar"><div class="btns">
     <button class="big" id="play">PLAY ALL</button>
@@ -131,7 +131,7 @@
       <button id="srcbtn" data-tip="SOURCE|Shows where the 12 videos are coming from right now. YOUTUBE: streams over the internet, so no files are needed, but EXPORT is off. LOCAL FILES: your own 12 videos, works offline and EXPORT works. Click to switch. Switching to local files only works if they sit next to this page; otherwise use PICK FILES or PICK FOLDER, which switch to local files by themselves.">SOURCE: ...</button>
     </div>
 
-    <div class="btns btns3"><span class="modes"><span class="mlab" data-tip="SLIDE MODES|Ten different ways RANDOM SLIDE can move the sliders. Click a number, or press the number key 0 to 9. Clicking a number starts sliding right away in that mode. RANDOM SLIDE: ON/OFF stops and starts it.">SLIDE<br>MODE</span><button class="mode" data-tip="MODE 0|">0</button><button class="mode" data-tip="MODE 1|">1</button><button class="mode" data-tip="MODE 2|">2</button><button class="mode" data-tip="MODE 3|">3</button><button class="mode" data-tip="MODE 4|">4</button><button class="mode" data-tip="MODE 5|">5</button><button class="mode" data-tip="MODE 6|">6</button><button class="mode" data-tip="MODE 7|">7</button><button class="mode" data-tip="MODE 8|">8</button><button class="mode" data-tip="MODE 9|">9</button></span> <button id="tips" class="on" data-tip="TOOLTIPS ON / OFF|Turns these big explanation blocks on or off. Red = on.">TOOLTIPS: ON</button> <button id="nfobtn" class="on" data-tip="SIZE NFO|Shows each tile's picture quality and width (like 360p @ 225px) in its corner, whether the tile is playing or paused. Red = on. Click to hide it, click again to bring it back.">NFO</button> <div id="status">LOOKING FOR VIDEOS NEXT TO THIS PAGE...</div></div>
+    <div class="btns btns3"><span class="modes"><span class="mlab" data-tip="SLIDE MODES|Ten different ways RANDOM SLIDE can move the sliders. Click a number, or press the number key 0 to 9. Clicking a number starts sliding right away in that mode. RANDOM SLIDE: ON/OFF stops and starts it.">SLIDE<br>MODE</span><button class="mode" data-tip="MODE 0|">0</button><button class="mode" data-tip="MODE 1|">1</button><button class="mode" data-tip="MODE 2|">2</button><button class="mode" data-tip="MODE 3|">3</button><button class="mode" data-tip="MODE 4|">4</button><button class="mode" data-tip="MODE 5|">5</button><button class="mode" data-tip="MODE 6|">6</button><button class="mode" data-tip="MODE 7|">7</button><button class="mode" data-tip="MODE 8|">8</button><button class="mode" data-tip="MODE 9|">9</button></span> <button id="tips" class="on" data-tip="TOOLTIPS ON / OFF|Turns these big explanation blocks on or off. Red = on.">TOOLTIPS: ON</button> <button id="nfobtn" data-tip="SIZE NFO|Shows each tile's picture quality and width (like 360p @ 225px) in its corner, whether the tile is playing or paused. Red = on. It starts off; click to show it, click again to hide it.">NFO</button> <div id="status">LOOKING FOR VIDEOS NEXT TO THIS PAGE...</div></div>
   </div>
 </header>
 <div id="seekbar" data-tip="SONG BAR|Drag to jump all 12 videos to the same spot together. Heads up: while REC is on, jumps are not recorded properly yet, so for a clean export play straight through."><span>SKIP AROUND</span><input id="seek" type="range" min="0" max="1000" value="0" step="1"><span id="time">0:00 / 0:00</span></div>
@@ -184,7 +184,7 @@
     play() { this._paused = false; if (this.ok) this.p.playVideo(); return Promise.resolve(); }
     pause() { this._paused = true; if (this.ok) this.p.pauseVideo(); }
   }
-  window.nfoOn = true;
+  window.nfoOn = false;
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#nfobtn"); if (!b) return; window.nfoOn = !window.nfoOn; b.classList.toggle("on", window.nfoOn); (ytV || []).forEach((v) => v._q && (v._q.style.display = window.nfoOn ? "block" : "none")); });
   function ytCount() { const n = vids.filter((v) => v.ok).length; status.textContent = n < N ? `${n} OF ${N} YOUTUBE STREAMS READY...` : "ALL 12 STREAMING FROM YOUTUBE. HIT PLAY ALL"; }
   const srcBtn = () => document.getElementById("srcbtn");

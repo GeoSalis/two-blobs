@@ -57,6 +57,10 @@
   #tip span { display: block; font-size: clamp(.7rem, 1.2vw, .95rem); line-height: 1.25; letter-spacing: 0; }
   #status { transition: none; display: inline-block; font-size: .85rem; max-width: 60ch; cursor: default; border: 2px solid #000; padding: .35em .7em; margin: 0 0 0 4px !important; align-self: center; }
   #status-old { color: var(--sc, #1a1aff); font-size: .9rem; margin: .2rem 0 0 0; max-width: 60ch; cursor: default; }
+  #signin { position:fixed; left:50%; top:18%; transform:translateX(-50%); width:min(92vw,520px); z-index:60; background:#000; color:#fff; border:5px solid #ff2bb0; box-shadow:8px 8px 0 #ffe600; padding:16px 18px; font:700 13px/1.45 "Courier New",monospace; display:none; }
+  #signin b { display:block; color:#ffe600; font:900 22px/1.1 Impact,"Arial Black",sans-serif; margin-bottom:8px; }
+  #signin .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  #signin a, #signin button { font:700 13px "Courier New",monospace; background:#b4ff00; color:#f0a; border:3px solid #22f; padding:6px 10px; cursor:pointer; text-decoration:none; }
   #seekbar { display: flex; gap: 12px; align-items: center; padding: 8px 16px; background: var(--cyan); border-bottom: 6px solid var(--pink); color: #000; position: sticky; top: 0; z-index: 5; }
   #seekbar { padding: 3px 16px !important; border-bottom-width: 4px !important; gap: 10px !important; }
   #seekbar > span { font-size: .7rem; letter-spacing: .03em; white-space: nowrap; }
@@ -105,7 +109,7 @@
 <header>
   <div id="tip"></div><div class="title"><h1>
       <span class="ln l1"><span class="w w1">TWO</span> <span class="w w2">BLOBS</span></span>
-      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v32</span></span></span>
+      <span class="ln l2"><span class="w w3">FUCKING</span><span class="ver"><span>v33</span></span></span>
     </h1></div>
   <div class="bar"><div class="btns">
     <button class="big" id="play">PLAY ALL</button>
@@ -134,6 +138,7 @@
     <div class="btns btns3"><span class="modes"><span class="mlab" data-tip="SLIDE MODES|Ten different ways RANDOM SLIDE can move the sliders. Click a number, or press the number key 0 to 9. Clicking a number starts sliding right away in that mode. RANDOM SLIDE: ON/OFF stops and starts it.">SLIDE<br>MODE</span><button class="mode" data-tip="MODE 0|">0</button><button class="mode" data-tip="MODE 1|">1</button><button class="mode" data-tip="MODE 2|">2</button><button class="mode" data-tip="MODE 3|">3</button><button class="mode" data-tip="MODE 4|">4</button><button class="mode" data-tip="MODE 5|">5</button><button class="mode" data-tip="MODE 6|">6</button><button class="mode" data-tip="MODE 7|">7</button><button class="mode" data-tip="MODE 8|">8</button><button class="mode" data-tip="MODE 9|">9</button></span> <button id="tips" class="on" data-tip="TOOLTIPS ON / OFF|Turns these big explanation blocks on or off. Red = on.">TOOLTIPS: ON</button> <button id="nfobtn" data-tip="SIZE NFO|Shows each tile's picture quality and width (like 360p @ 225px) in its corner, whether the tile is playing or paused. Red = on. It starts off; click to show it, click again to hide it.">NFO</button> <div id="status">LOOKING FOR VIDEOS NEXT TO THIS PAGE...</div></div>
   </div>
 </header>
+<div id="signin" role="alertdialog" aria-label="Sign in to YouTube"><b>SIGN IN TO YOUTUBE?</b><span>These videos stream from YouTube. If the tiles are blank, say "video unavailable", or ask you to confirm you are not a bot, sign in to YouTube in this browser, then come back and reload this page.</span><div class="row"><a href="https://www.youtube.com/" target="_blank" rel="noopener">OPEN YOUTUBE</a><button id="signinReload">RELOAD</button><button id="signinClose">CLOSE</button></div></div>
 <div id="seekbar" data-tip="SONG BAR|Drag to jump all 12 videos to the same spot together. Heads up: while REC is on, jumps are not recorded properly yet, so for a clean export play straight through."><span>SKIP AROUND</span><input id="seek" type="range" min="0" max="1000" value="0" step="1"><span id="time">0:00 / 0:00</span></div>
 <main id="grid"></main>
 <footer>
@@ -159,7 +164,7 @@
     constructor(i, host) { this.i = i; this.host = host; this.box = host.parentNode; this.p = null; this.ok = false; this._m = false; this._v = 1; this._paused = true; this._t = 0; this._cb = []; this.onerror = null; this.bad = false; }
     mount() {
       this.p = new YT.Player(this.host, { videoId: IDS[this.i], width: "100%", height: "100%", playerVars: { playsinline: 1, rel: 0, controls: 0, fs: 0, modestbranding: 1, disablekb: 1, iv_load_policy: 3 },
-        events: { onStateChange: (e) => { this._showCover(e.data !== 1 && e.data !== 3); }, onReady: () => { this.ok = true; this._apply(); this._showCover(true); try { this.p.setPlaybackQuality("small"); } catch (e) {} this._cov = true; this._q = document.createElement("div"); this._q.style.cssText = "position:absolute;left:4px;bottom:4px;background:#000;color:#0f0;font:700 11px monospace;padding:2px 5px;z-index:3;pointer-events:none"; this.box.appendChild(this._q); setInterval(() => { const q = this.p.getPlaybackQuality(); this._q.style.display = window.nfoOn !== false ? "block" : "none"; this._q.textContent = ({tiny:"144p",small:"240p",medium:"360p",large:"480p",hd720:"720p",hd1080:"1080p",highres:"HIGH"}[q] || q) + " @ " + (this.box.offsetWidth) + "px"; }, 1000); this._cb.forEach((f) => f()); this._cb = []; ytCount(); }, onError: (e) => { this.bad = true; this._showCover(false); status.textContent = "PART " + (this.i + 1) + " WON'T STREAM (YOUTUBE ERROR " + e.data + ")"; } } });
+        events: { onStateChange: (e) => { this._showCover(e.data !== 1 && e.data !== 3); }, onReady: () => { this.ok = true; this._apply(); this._showCover(true); try { this.p.setPlaybackQuality("small"); } catch (e) {} this._cov = true; this._q = document.createElement("div"); this._q.style.cssText = "position:absolute;left:4px;bottom:4px;background:#000;color:#0f0;font:700 11px monospace;padding:2px 5px;z-index:3;pointer-events:none"; this.box.appendChild(this._q); setInterval(() => { const q = this.p.getPlaybackQuality(); this._q.style.display = window.nfoOn !== false ? "block" : "none"; this._q.textContent = ({tiny:"144p",small:"240p",medium:"360p",large:"480p",hd720:"720p",hd1080:"1080p",highres:"HIGH"}[q] || q) + " @ " + (this.box.offsetWidth) + "px"; }, 1000); this._cb.forEach((f) => f()); this._cb = []; ytCount(); }, onError: (e) => { this.bad = true; if (e.data === 150 || e.data === 101 || e.data === 153) showSignin(); this._showCover(false); status.textContent = "PART " + (this.i + 1) + " WON'T STREAM (YOUTUBE ERROR " + e.data + ")"; } } });
     }
     _showCover(on) {
       this._cov = on;
@@ -185,6 +190,11 @@
     pause() { this._paused = true; if (this.ok) this.p.pauseVideo(); }
   }
   window.nfoOn = false;
+  // the page can't see whether you are signed in, so the pop-up shows when videos fail or never start
+  let signinShown = false;
+  function showSignin() { if (signinShown) return; signinShown = true; document.getElementById("signin").style.display = "block"; }
+  document.getElementById("signinClose").onclick = () => { document.getElementById("signin").style.display = "none"; };
+  document.getElementById("signinReload").onclick = () => location.reload();
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("#nfobtn"); if (!b) return; window.nfoOn = !window.nfoOn; b.classList.toggle("on", window.nfoOn); (ytV || []).forEach((v) => v._q && (v._q.style.display = window.nfoOn ? "block" : "none")); });
   function ytCount() { const n = vids.filter((v) => v.ok).length; status.textContent = n < N ? `${n} OF ${N} YOUTUBE STREAMS READY...` : "ALL 12 STREAMING FROM YOUTUBE. HIT PLAY ALL"; }
   const srcBtn = () => document.getElementById("srcbtn");
@@ -550,7 +560,11 @@
 
   const playBtn = document.getElementById("play");
   const isGoing = () => starting || vids.some((v) => v.getAttribute("src") && !v.paused && !v.ended);
-  playBtn.onclick = () => (isGoing() ? pauseAll() : playAll(false));
+  playBtn.onclick = () => {
+    if (isGoing()) return pauseAll();
+    playAll(false);
+    if (ytMode) setTimeout(() => { if (!isGoing()) return; const up = vids.filter((v) => v.ok && v.p.getPlayerState() === 1).length; if (up < N / 2) showSignin(); }, 10000);
+  };
   setInterval(() => { playBtn.textContent = isGoing() ? "PAUSE ALL" : "PLAY ALL"; }, 150);
     document.getElementById("restart").onclick = () => { pauseAll(); playAll(true); };
 </script>
